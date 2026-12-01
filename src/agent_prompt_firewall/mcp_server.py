@@ -19,7 +19,7 @@ from .redactor import Redactor
 from .storage import FirewallStorage
 
 SERVER_NAME = "agent-prompt-firewall"
-SERVER_VERSION = "2.7.0"
+SERVER_VERSION = "2.8.0"
 PROTOCOL_VERSION = "2024-11-05"
 
 TOOLS: List[Dict[str, Any]] = [

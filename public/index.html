@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Prompt Firewall v2.7.0 • Inline Threat Radar &amp; PII Redactor</title>
+  <title>Agent Prompt Firewall v2.8.0 • Inline Threat Radar &amp; PII Redactor</title>
   <meta name="description" content="Zero-dependency inline security proxy (:8198), prompt-injection detector, PII/secret redactor, SHA-256 hash-chained audit ledger, and SSE threat radar (:8098) for AI agents.">
   <link rel="canonical" href="https://firewall.nullai.tech/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/assets/icon.png">
 
   <!-- Social & OpenGraph Meta -->
-  <meta property="og:title" content="Agent Prompt Firewall v2.7.0 • Inline Security Proxy &amp; Threat Radar">
+  <meta property="og:title" content="Agent Prompt Firewall v2.8.0 • Inline Security Proxy &amp; Threat Radar">
   <meta property="og:description" content="Intercept prompt injections, detect direct/indirect jailbreaks and obfuscation, and scrub secrets (OpenAI, Anthropic, AWS, Stripe) &amp; PII in real time. Zero pip dependencies.">
   <meta property="og:url" content="https://firewall.nullai.tech/">
   <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
         "@type": ["WebApplication", "SoftwareApplication"],
         "@id": "https://firewall.nullai.tech/#app",
         "name": "Agent Prompt Firewall",
-        "softwareVersion": "2.7.0",
+        "softwareVersion": "2.8.0",
         "url": "https://firewall.nullai.tech/",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Linux, macOS, Windows (Python 3.10+)",
@@ -1075,7 +1075,7 @@
           <img src="/assets/icon.png" alt="Agent Prompt Firewall Shield Logo" width="38" height="38" style="border-radius: 8px; border: 1px solid var(--gold); object-fit: cover;">
           <div>
             <div class="brand-title">AGENT PROMPT FIREWALL</div>
-            <div class="brand-sub">v2.7.0 • Inline Threat Radar</div>
+            <div class="brand-sub">v2.8.0 • Inline Threat Radar</div>
           </div>
         </a>
 
@@ -1234,6 +1234,7 @@
           <div class="pane-actions">
             <button id="btnScanPrompt" type="button" class="btn btn-gold" style="flex: 2;" aria-label="Inspect Prompt Button">Inspect &amp; Sanitize</button>
             <button id="btnClearPrompt" type="button" class="btn btn-outline" style="flex: 1;" aria-label="Clear Prompt Button">Clear</button>
+            <button id="btnCopyTestLink" type="button" class="btn btn-outline" style="flex: 1;" aria-label="Copy shareable threat test link">Copy Test Link</button>
           </div>
         </div>
 
@@ -1367,7 +1368,7 @@
       if (window.createSovereignTutorial) {
         window.createSovereignTutorial({
           toolId: "agent-prompt-firewall",
-          toolName: "Agent Prompt Firewall v2.7.0",
+          toolName: "Agent Prompt Firewall v2.8.0",
           tagline: "Inline prompt injection proxy (:8198), secret redactor, and live SSE threat radar (:8098).",
           accentColor: "#D4AF37",
           steps: [

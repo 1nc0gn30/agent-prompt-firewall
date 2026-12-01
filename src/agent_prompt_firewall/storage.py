@@ -352,7 +352,7 @@ class FirewallStorage:
         threats = self.get_recent_threats(limit=min(clamped, 200))
         return {
             "generator": "Agent Prompt Firewall",
-            "version": "2.7.0",
+            "version": "2.8.0",
             "author": "Neal Frazier Tech (@1nc0gn30) • NullAI Platform",
             "exported_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "compliance_controls": [

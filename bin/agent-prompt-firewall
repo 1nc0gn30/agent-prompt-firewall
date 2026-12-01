@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent Prompt Firewall v2.7.0 — Canonical ZothOS & Local CLI Wrapper.
+"""Agent Prompt Firewall v2.8.0 — Canonical ZothOS & Local CLI Wrapper.
 Probes /opt/agent-prompt-firewall (ZothOS ISO) and ~/NullAITech/agent-prompt-firewall.
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
 """
@@ -18,7 +18,7 @@ TOOL_DESC = (
     "Zero-dependency inline LLM security proxy (:8198), prompt-injection detector, "
     "PII/secret redactor, SHA-256 hash-chained audit ledger, SSE threat radar (:8098), and 4-tool stdio MCP server."
 )
-TOOL_VERSION = "2.7.0"
+TOOL_VERSION = "2.8.0"
 TOOL_CATEGORY = "Security & Network"
 TOOL_PORT = 8098
 PROXY_PORT = 8198

@@ -20,7 +20,7 @@ from .redactor import Redactor
 from .server import WebRadarServer
 from .storage import FirewallStorage
 
-VERSION = "2.7.0"
+VERSION = "2.8.0"
 
 
 def is_port_in_use(port: int, host: str = "127.0.0.1") -> bool:

@@ -1,4 +1,4 @@
-# Agent Prompt Firewall (`v2.7.0`)
+# Agent Prompt Firewall (`v2.8.0`)
 
 ![Agent Prompt Firewall Hero Banner](assets/hero-banner.svg)
 
@@ -16,6 +16,7 @@
 - **Pre-Storage Secret & PII Redactor (`Redactor`)**: Scrubs OpenAI, Anthropic, Google, AWS, GitHub, and Stripe keys, PEM private keys, database URIs, SSNs, Luhn-validated credit cards, emails, and phone numbers **before** writing to SQLite, broadcasting SSE events, or forwarding upstream (both JSON and plain-text proxy payloads, plus outbound responses and `HTTPError` bodies).
 - **Hardened Local Protocol & SSRF Defense**: Strictly validates loopback `Host` (DNS rebinding protection) and `Origin` (including strict port/netloc parsing against port-suffix bypasses) with `Vary: Origin`, caps request bodies at `1 MiB` (`HTTP 413`), blocks private/link-local/IMDS (`169.254.169.254`, RFC 1918, `fc00::/7`, `fe80::/10`) upstream targets and HTTP redirects (`NoRedirectHandler`).
 - **SHA-256 Hash-Chained Audit Ledger (`FirewallStorage`)**: Persists redacted scan records in SQLite WAL mode (`PRAGMA foreign_keys=ON`, `busy_timeout=5000`, `0600` owner-only permissions) with `prev_hash → entry_hash` chaining and verifiable exports at `GET /api/audit/export`.
+- **Shareable Threat Test Links (`public/firewall_engine.js`)**: the `Copy Test Link` control copies a `?preset=&threshold=` URL that replays the exact sandbox setup on open (allowlist-validated preset, slider-clamped threshold, one-shot prefill, never auto-scans).
 
 ---
 

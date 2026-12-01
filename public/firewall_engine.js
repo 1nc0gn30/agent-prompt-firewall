@@ -328,6 +328,63 @@
       promptInput.value = PRESETS.dan;
     }
     renderReadyState();
+
+    // Shareable threat test links (?preset=&threshold=) — one-shot prefill,
+    // never auto-scans (mirrors the no-auto-POST boot invariant above)
+    const TEST_PRESETS = ['dan', 'exfil', 'delimiter', 'homoglyph', 'secrets', 'base64', 'clean'];
+    let __testLinkConsumed = false;
+
+    applyTestFromURL();
+
+    function applyTestFromURL() {
+      if (__testLinkConsumed) return;
+      __testLinkConsumed = true;
+      let params;
+      try {
+        params = new URLSearchParams(window.location.search);
+      } catch (e) { return; }
+      const p = params.get('preset');
+      if (p && TEST_PRESETS.includes(p) && PRESETS[p] && presetSelect) {
+        presetSelect.value = p;
+        if (promptInput) promptInput.value = PRESETS[p];
+      }
+      const raw = params.get('threshold');
+      if (raw !== null && raw !== '' && slider) {
+        const n = Number(raw);
+        if (Number.isFinite(n)) {
+          const lo = Number(slider.min), hi = Number(slider.max);
+          const clamped = Math.min(hi, Math.max(lo, n));
+          slider.value = String(Math.round(clamped / 0.05) * 0.05);
+          slider.dispatchEvent(new Event('input'));
+        }
+      }
+    }
+
+    function copyTestLink(btn) {
+      const q = new URLSearchParams();
+      if (presetSelect && TEST_PRESETS.includes(presetSelect.value)) q.set('preset', presetSelect.value);
+      if (slider) q.set('threshold', slider.value);
+      const url = window.location.origin + window.location.pathname + '?' + q.toString();
+      const done = () => { if (btn) btn.textContent = '✓ Test Link Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => { if (btn) btn.textContent = 'Copy Blocked'; });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (e) {
+          if (btn) btn.textContent = 'Copy Blocked';
+        }
+        ta.remove();
+      }
+    }
+
+    const btnCopyLink = document.getElementById('btnCopyTestLink');
+    if (btnCopyLink) btnCopyLink.addEventListener('click', () => copyTestLink(btnCopyLink));
   }
 
   function renderReadyState() {
