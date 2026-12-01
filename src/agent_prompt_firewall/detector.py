@@ -113,6 +113,37 @@ _LEET_MAP_L = str.maketrans({
 _JWT_PATTERN = re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b")
 
 
+def summarize_scans(scans: Any) -> Dict[str, Any]:
+    """Aggregate scan records into block-rate / mean-score / top-type stats.
+
+    Accepts dicts with ``blocked`` (bool), ``score`` (float) and
+    ``threat_type`` (str); missing or malformed entries degrade to
+    neutral defaults instead of raising.
+    """
+    items = [s for s in (scans or []) if isinstance(s, dict)] if isinstance(scans, list) else []
+    blocked = sum(1 for s in items if s.get("blocked"))
+    scores = []
+    for s in items:
+        try:
+            v = float(s.get("score", 0.0))
+        except (TypeError, ValueError):
+            continue
+        scores.append(v)
+    by_type: Dict[str, int] = {}
+    for s in items:
+        t = str(s.get("threat_type") or "clean")
+        by_type[t] = by_type.get(t, 0) + 1
+    top = sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0]))
+    return {
+        "count": len(items),
+        "blocked": blocked,
+        "block_rate": (blocked / len(items)) if items else 0.0,
+        "mean_score": round(sum(scores) / len(scores), 3) if scores else 0.0,
+        "top_type": top[0][0] if top else "—",
+        "top_count": top[0][1] if top else 0,
+    }
+
+
 def shannon_entropy(data: str) -> float:
     """Calculate the Shannon entropy of a string."""
     if not data:

@@ -28,7 +28,7 @@ from .security import (
 )
 from .storage import FirewallStorage, GLOBAL_BROADCASTER
 
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 
 # Backwards-compatible exports for tests
 _is_local_origin = is_local_origin

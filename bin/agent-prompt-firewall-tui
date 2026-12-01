@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent Prompt Firewall v2.6.0 — Live Threat Radar TUI.
+"""Agent Prompt Firewall v2.7.0 — Live Threat Radar TUI.
 Polls live loopback daemon (127.0.0.1:8098) or falls back to local SQLite WAL telemetry.
 Zero fabricated metrics. Zero external dependencies.
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
@@ -11,7 +11,7 @@ import sys
 import time
 import urllib.request
 
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 
 
 def _resolve_repo_src() -> str:

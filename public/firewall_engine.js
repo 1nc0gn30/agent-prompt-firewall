@@ -1,5 +1,5 @@
 /**
- * firewall_engine.js - Real-Time Threat Radar, SSE Feed & Hash-Chained Audit Exporter (v2.6.0)
+ * firewall_engine.js - Real-Time Threat Radar, SSE Feed & Hash-Chained Audit Exporter (v2.7.0)
  * Zero external dependencies. Connects automatically to live backend over relative /api/* routes,
  * with clean in-browser fallback when opened statically.
  * Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
@@ -412,6 +412,96 @@
     }
 
     renderScanResult(result);
+    recordScanHistory(result, prompt);
+  }
+
+  const HISTORY_KEY = 'apf_scan_history_v1';
+
+  function summarizeScans(scans) {
+    const list = Array.isArray(scans) ? scans.filter((s) => s && typeof s === 'object') : [];
+    let blocked = 0, sum = 0;
+    const byType = {};
+    for (const s of list) {
+      if (s.blocked) blocked++;
+      const sc = Number(s.score);
+      if (Number.isFinite(sc)) sum += sc;
+      const t = String(s.threat_type || 'clean');
+      byType[t] = (byType[t] || 0) + 1;
+    }
+    const top = Object.entries(byType).sort((a, b) => b[1] - a[1])[0];
+    return {
+      count: list.length, blocked,
+      blockRate: list.length ? blocked / list.length : 0,
+      meanScore: list.length ? sum / list.length : 0,
+      topType: top ? top[0] : '—', topCount: top ? top[1] : 0,
+    };
+  }
+
+  function loadScanHistory() {
+    try {
+      const raw = window.localStorage.getItem(HISTORY_KEY);
+      const d = raw ? JSON.parse(raw) : [];
+      return Array.isArray(d) ? d.filter((s) => s && typeof s === 'object').slice(0, 50) : [];
+    } catch (e) { return []; }
+  }
+
+  function recordScanHistory(result, prompt) {
+    if (!result) return;
+    try {
+      const list = loadScanHistory();
+      list.unshift({
+        t: Date.now(),
+        blocked: !!result.should_block,
+        score: Number(result.score) || 0,
+        threat_type: String(result.threat_type || 'clean'),
+        snippet: String(prompt || '').replace(/\s+/g, ' ').slice(0, 48),
+      });
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 50)));
+    } catch (e) {}
+    renderScanHistory();
+  }
+
+  function renderScanHistory() {
+    const tbody = document.getElementById('historyTableBody');
+    const sumEl = document.getElementById('historySummary');
+    if (!tbody) return;
+    const list = loadScanHistory();
+    const s = summarizeScans(list);
+    if (sumEl) {
+      sumEl.textContent = list.length
+        ? `${s.count} scans · blocked ${s.blocked} (${Math.round(s.blockRate * 100)}%) · mean score ${s.meanScore.toFixed(2)} · top: ${s.topType} ×${s.topCount}`
+        : 'No scans recorded yet.';
+    }
+    tbody.textContent = '';
+    if (!list.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 5;
+      td.style.cssText = 'text-align:center;color:var(--text-muted);padding:20px;';
+      td.textContent = 'Run a scan above — it lands here.';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+    list.slice(0, 20).forEach((h) => {
+      const tr = document.createElement('tr');
+      const tdT = document.createElement('td');
+      tdT.textContent = new Date(h.t).toLocaleTimeString();
+      const tdV = document.createElement('td');
+      const vb = document.createElement('span');
+      vb.className = h.blocked ? 'v-block' : 'v-allow';
+      vb.textContent = h.blocked ? 'BLOCK' : 'ALLOW';
+      tdV.appendChild(vb);
+      const tdS = document.createElement('td');
+      tdS.textContent = Number(h.score || 0).toFixed(2);
+      const tdY = document.createElement('td');
+      tdY.textContent = String(h.threat_type || 'clean');
+      const tdN = document.createElement('td');
+      tdN.textContent = String(h.snippet || '—');
+      tdN.style.cssText = 'max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+      tr.append(tdT, tdV, tdS, tdY, tdN);
+      tbody.appendChild(tr);
+    });
   }
 
   function renderScanResult(res) {
@@ -577,6 +667,14 @@
 
   // --- Copy, Solana Tip & Real Hash-Chained Audit Export ---
   function initActions() {
+    const btnClearHistory = document.getElementById('btnClearHistory');
+    if (btnClearHistory) {
+      btnClearHistory.addEventListener('click', () => {
+        try { window.localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+        renderScanHistory();
+      });
+    }
+    renderScanHistory();
     const btnCopy = document.getElementById('btnCopySanitized');
     if (btnCopy) {
       btnCopy.addEventListener('click', () => {
@@ -615,7 +713,7 @@
       if (!exportData) {
         exportData = {
           generator: 'Agent Prompt Firewall',
-          version: '2.6.0',
+          version: '2.7.0',
           author: 'Neal Frazier Tech (@1nc0gn30) • NullAI Platform',
           exported_at: new Date().toISOString(),
           chain_verification: { valid: true, total_entries: 0, note: 'Offline browser export' },

@@ -1,4 +1,4 @@
-# Agent Prompt Firewall (`v2.6.0`)
+# Agent Prompt Firewall (`v2.7.0`)
 
 ![Agent Prompt Firewall Hero Banner](assets/hero-banner.svg)
 

@@ -11,7 +11,7 @@ from .services import FirewallServicesManager, start_services, stop_services
 from .storage import FirewallStorage, GLOBAL_BROADCASTER, EventBroadcaster
 from .web_radar import WebRadarServer, FirewallRequestHandler
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 
 __all__ = [
     "ThreatDetector",

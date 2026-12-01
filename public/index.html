@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Prompt Firewall v2.6.0 • Inline Threat Radar &amp; PII Redactor</title>
+  <title>Agent Prompt Firewall v2.7.0 • Inline Threat Radar &amp; PII Redactor</title>
   <meta name="description" content="Zero-dependency inline security proxy (:8198), prompt-injection detector, PII/secret redactor, SHA-256 hash-chained audit ledger, and SSE threat radar (:8098) for AI agents.">
   <link rel="canonical" href="https://firewall.nullai.tech/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/assets/icon.png">
 
   <!-- Social & OpenGraph Meta -->
-  <meta property="og:title" content="Agent Prompt Firewall v2.6.0 • Inline Security Proxy &amp; Threat Radar">
+  <meta property="og:title" content="Agent Prompt Firewall v2.7.0 • Inline Security Proxy &amp; Threat Radar">
   <meta property="og:description" content="Intercept prompt injections, detect direct/indirect jailbreaks and obfuscation, and scrub secrets (OpenAI, Anthropic, AWS, Stripe) &amp; PII in real time. Zero pip dependencies.">
   <meta property="og:url" content="https://firewall.nullai.tech/">
   <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
         "@type": ["WebApplication", "SoftwareApplication"],
         "@id": "https://firewall.nullai.tech/#app",
         "name": "Agent Prompt Firewall",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://firewall.nullai.tech/",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Linux, macOS, Windows (Python 3.10+)",
@@ -1075,7 +1075,7 @@
           <img src="/assets/icon.png" alt="Agent Prompt Firewall Shield Logo" width="38" height="38" style="border-radius: 8px; border: 1px solid var(--gold); object-fit: cover;">
           <div>
             <div class="brand-title">AGENT PROMPT FIREWALL</div>
-            <div class="brand-sub">v2.6.0 • Inline Threat Radar</div>
+            <div class="brand-sub">v2.7.0 • Inline Threat Radar</div>
           </div>
         </a>
 
@@ -1287,6 +1287,36 @@
       </div>
     </section>
 
+    <!-- Scan History Ledger (local, truncated snippets) -->
+    <style>
+      #scanHistory table{width:100%;border-collapse:collapse;font-size:12.5px}
+      #scanHistory th,#scanHistory td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border, #232838);vertical-align:top}
+      #scanHistory th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)}
+      #scanHistory td{font-family:var(--font-mono, ui-monospace, monospace)}
+      #scanHistory .v-block{color:var(--ruby, #E4574F);font-weight:700}
+      #scanHistory .v-allow{color:var(--emerald, #3FD97C);font-weight:700}
+    </style>
+    <section class="sandbox-section" id="scanHistory" aria-label="Scan History Ledger">
+      <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2 class="section-title">Scan History Ledger</h2>
+          <p class="section-desc">Local record of your inspections (snippets truncated to 48 chars, nothing leaves the browser).</p>
+        </div>
+        <button id="btnClearHistory" type="button" class="btn btn-outline" aria-label="Clear scan history">Clear History</button>
+      </div>
+      <div id="historySummary" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">No scans recorded yet.</div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th>Time</th><th>Verdict</th><th>Score</th><th>Type</th><th>Snippet</th></tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px;">Run a scan above — it lands here.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Sovereign Compliance & Verifiable Audit Export -->
     <section class="compliance-wrapper" id="complianceSuite" aria-label="Compliance and Audit Suite">
       <div class="section-header">
@@ -1337,7 +1367,7 @@
       if (window.createSovereignTutorial) {
         window.createSovereignTutorial({
           toolId: "agent-prompt-firewall",
-          toolName: "Agent Prompt Firewall v2.6.0",
+          toolName: "Agent Prompt Firewall v2.7.0",
           tagline: "Inline prompt injection proxy (:8198), secret redactor, and live SSE threat radar (:8098).",
           accentColor: "#D4AF37",
           steps: [
